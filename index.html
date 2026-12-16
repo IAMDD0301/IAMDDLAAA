@@ -70,14 +70,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
-      gap: 16px;
+      min-height: 76px;
+      padding: 10px 0;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      flex-shrink: 0;
     }
 
     .brand-dot {
@@ -93,6 +96,7 @@
       font-weight: 700;
       color: var(--walnut-dark);
       line-height: 1.25;
+      white-space: nowrap;
     }
 
     .brand-text span {
@@ -100,6 +104,7 @@
       font-size: 0.85rem;
       color: var(--walnut);
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .nav-links {
@@ -107,6 +112,7 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      min-width: 0;
     }
 
     .nav-pill {
@@ -1097,32 +1103,171 @@
       }
     }
 
+    .mobile-device-tip {
+      display: none;
+      margin-top: 14px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: rgba(140, 92, 50, 0.12);
+      color: var(--walnut-dark);
+      font-size: 0.8rem;
+      font-weight: 500;
+      width: fit-content;
+    }
+
+    html.is-mobile .mobile-device-tip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     @media (max-width: 600px) {
+      .container {
+        padding: 0 14px;
+      }
+
+      .nav-inner {
+        height: auto;
+        min-height: 64px;
+        padding: 8px 0;
+        gap: 8px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-dot {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand-text h1 {
+        font-size: 1.05rem;
+      }
+
+      .brand-text span {
+        font-size: 0.76rem;
+      }
+
+      .nav-links {
+        gap: 4px;
+        flex: 1 1 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-pill {
+        padding: 6px 11px;
+        font-size: 0.78rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .hero {
+        padding: 28px 0 36px;
+      }
+
+      .hero-title {
+        letter-spacing: 0;
+      }
+
+      .hero-subtitle {
+        letter-spacing: 0;
+      }
+
+      .hero-desc,
+      .price-row span,
+      .price-row strong,
+      .notice-card p,
+      .bento-item p,
+      .partner-intro p,
+      .step-card p,
+      .rule-notes p {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .price-row {
+        border-radius: 18px;
+        padding: 10px 14px;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .partner-card,
+      .portfolio-box,
+      .price-card,
+      .calc-card,
+      .contact-bar {
+        padding: 20px 16px;
+        border-radius: 24px;
+      }
+
+      .partner-intro {
+        padding: 18px 16px;
+        border-radius: 20px;
+      }
+
       .bento-grid,
       .steps-grid {
         grid-template-columns: 1fr;
       }
 
       .orbit-outer {
-        width: 290px;
-        height: 290px;
+        width: 260px;
+        height: 260px;
+        margin: 8px 16px;
       }
 
       .orbit-mid {
-        width: 244px;
-        height: 244px;
+        width: 218px;
+        height: 218px;
       }
 
       .orbit-core {
-        width: 200px;
-        height: 200px;
+        width: 176px;
+        height: 176px;
+        padding: 14px;
+      }
+
+      .orbit-core h2 {
+        font-size: 1.5rem;
+      }
+
+      .chip-top,
+      .chip-bottom {
+        font-size: 0.72rem;
+        padding: 5px 12px;
       }
 
       .chip-left,
       .chip-right {
-        width: 62px;
-        height: 62px;
-        font-size: 0.74rem;
+        width: 54px;
+        height: 54px;
+        font-size: 0.7rem;
+        left: -14px;
+      }
+
+      .chip-right {
+        left: auto;
+        right: -14px;
+      }
+
+      .calc-total-circle {
+        width: 152px;
+        height: 152px;
+      }
+
+      .calc-total-circle strong {
+        font-size: 1.45rem;
       }
     }
   </style>
@@ -1172,6 +1317,7 @@
             <span class="info-pill"><span class="info-pill-dot"></span>一次付款・先付款後作業</span>
             <span class="info-pill"><span class="info-pill-dot"></span>Google 雲端硬碟交付</span>
           </div>
+          <div class="mobile-device-tip" id="deviceTip" aria-live="polite"></div>
         </div>
 
         <div class="hero-visual">
@@ -1688,6 +1834,24 @@
       lines.push('再麻煩確認近期排程與可交付時間，謝謝！');
       copyText(lines.join('\n'), '已複製試算洽詢範本！請貼上私訊 DC（imdd0301）');
     }
+
+    function detectClientDevice() {
+      const ua = navigator.userAgent || '';
+      const isMobileUA = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+      const isSmallViewport = window.innerWidth <= 768;
+      const isTouch = navigator.maxTouchPoints && navigator.maxTouchPoints > 1 && window.innerWidth <= 900;
+      const isMobile = Boolean(isMobileUA || isSmallViewport || isTouch);
+      document.documentElement.classList.toggle('is-mobile', isMobile);
+      document.documentElement.dataset.device = isMobile ? 'mobile' : 'desktop';
+      const tip = document.getElementById('deviceTip');
+      if (tip && isMobile) {
+        tip.textContent = '已切換手機瀏覽模式（橫向滑動上方選單即可快速跳轉）';
+      }
+      return isMobile ? 'mobile' : 'desktop';
+    }
+
+    detectClientDevice();
+    window.addEventListener('resize', detectClientDevice);
 
     renderCalc();
   </script>
