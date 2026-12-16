@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>我是DD 剪輯委託</title>
+  <title>剪輯委託｜我是DD</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -70,17 +70,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 76px;
-      padding: 10px 0;
-      gap: 12px;
-      flex-wrap: wrap;
+      height: 76px;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
+      gap: 14px;
     }
 
     .brand-dot {
@@ -96,7 +93,6 @@
       font-weight: 700;
       color: var(--walnut-dark);
       line-height: 1.25;
-      white-space: nowrap;
     }
 
     .brand-text span {
@@ -104,7 +100,6 @@
       font-size: 0.85rem;
       color: var(--walnut);
       font-weight: 500;
-      white-space: nowrap;
     }
 
     .nav-links {
@@ -112,7 +107,6 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      min-width: 0;
     }
 
     .nav-pill {
@@ -488,22 +482,7 @@
       font-size: 0.95rem;
       color: rgba(242, 233, 216, 0.88);
       line-height: 1.8;
-      margin-bottom: 18px;
-    }
-
-    .partner-threshold-box {
-      background: rgba(217, 165, 119, 0.14);
-      border: 1px solid rgba(217, 165, 119, 0.32);
-      border-radius: 18px;
-      padding: 14px 16px;
-      font-size: 0.86rem;
-      color: var(--apricot);
-      line-height: 1.65;
-      margin-bottom: 22px;
-    }
-
-    .partner-threshold-box strong {
-      color: #fff;
+      margin-bottom: 24px;
     }
 
     .partner-cta {
@@ -1103,171 +1082,32 @@
       }
     }
 
-    .mobile-device-tip {
-      display: none;
-      margin-top: 14px;
-      padding: 8px 14px;
-      border-radius: 9999px;
-      background: rgba(140, 92, 50, 0.12);
-      color: var(--walnut-dark);
-      font-size: 0.8rem;
-      font-weight: 500;
-      width: fit-content;
-    }
-
-    html.is-mobile .mobile-device-tip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     @media (max-width: 600px) {
-      .container {
-        padding: 0 14px;
-      }
-
-      .nav-inner {
-        height: auto;
-        min-height: 64px;
-        padding: 8px 0;
-        gap: 8px;
-      }
-
-      .brand {
-        gap: 8px;
-      }
-
-      .brand-dot {
-        width: 34px;
-        height: 34px;
-      }
-
-      .brand-text h1 {
-        font-size: 1.05rem;
-      }
-
-      .brand-text span {
-        font-size: 0.76rem;
-      }
-
-      .nav-links {
-        gap: 4px;
-        flex: 1 1 100%;
-        justify-content: flex-start;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        padding-bottom: 4px;
-        scrollbar-width: none;
-      }
-
-      .nav-links::-webkit-scrollbar {
-        display: none;
-      }
-
-      .nav-pill {
-        padding: 6px 11px;
-        font-size: 0.78rem;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-
-      .hero {
-        padding: 28px 0 36px;
-      }
-
-      .hero-title {
-        letter-spacing: 0;
-      }
-
-      .hero-subtitle {
-        letter-spacing: 0;
-      }
-
-      .hero-desc,
-      .price-row span,
-      .price-row strong,
-      .notice-card p,
-      .bento-item p,
-      .partner-intro p,
-      .step-card p,
-      .rule-notes p {
-        overflow-wrap: anywhere;
-        word-break: break-word;
-      }
-
-      .price-row {
-        border-radius: 18px;
-        padding: 10px 14px;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-
-      .partner-card,
-      .portfolio-box,
-      .price-card,
-      .calc-card,
-      .contact-bar {
-        padding: 20px 16px;
-        border-radius: 24px;
-      }
-
-      .partner-intro {
-        padding: 18px 16px;
-        border-radius: 20px;
-      }
-
       .bento-grid,
       .steps-grid {
         grid-template-columns: 1fr;
       }
 
       .orbit-outer {
-        width: 260px;
-        height: 260px;
-        margin: 8px 16px;
+        width: 290px;
+        height: 290px;
       }
 
       .orbit-mid {
-        width: 218px;
-        height: 218px;
+        width: 244px;
+        height: 244px;
       }
 
       .orbit-core {
-        width: 176px;
-        height: 176px;
-        padding: 14px;
-      }
-
-      .orbit-core h2 {
-        font-size: 1.5rem;
-      }
-
-      .chip-top,
-      .chip-bottom {
-        font-size: 0.72rem;
-        padding: 5px 12px;
+        width: 200px;
+        height: 200px;
       }
 
       .chip-left,
       .chip-right {
-        width: 54px;
-        height: 54px;
-        font-size: 0.7rem;
-        left: -14px;
-      }
-
-      .chip-right {
-        left: auto;
-        right: -14px;
-      }
-
-      .calc-total-circle {
-        width: 152px;
-        height: 152px;
-      }
-
-      .calc-total-circle strong {
-        font-size: 1.45rem;
+        width: 62px;
+        height: 62px;
+        font-size: 0.74rem;
       }
     }
   </style>
@@ -1317,7 +1157,6 @@
             <span class="info-pill"><span class="info-pill-dot"></span>一次付款・先付款後作業</span>
             <span class="info-pill"><span class="info-pill-dot"></span>Google 雲端硬碟交付</span>
           </div>
-          <div class="mobile-device-tip" id="deviceTip" aria-live="polite"></div>
         </div>
 
         <div class="hero-visual">
@@ -1352,8 +1191,8 @@
                 <p>
                   若您有穩定產出精華或 Shorts 的需求，歡迎成為 DD 的長期合作夥伴，享有更彈性的結算與專屬製作優惠。詳細合作事項請至 Discord 私訊詢問。
                 </p>
-                <div class="partner-threshold-box">
-                  合作門檻建議：每月穩定委託 <strong>4 支 Shorts</strong> 或 <strong>1 支長精華</strong> 以上，即享長期月結與<strong>免收未提供時間軸費（原 +$300）</strong>優惠（若有特殊企劃或跨月排程需求，也歡迎直接私訊討論客製方案）。
+                <div style="background: rgba(217, 123, 102, 0.22); border: 1px solid rgba(217, 165, 119, 0.45); border-radius: 18px; padding: 14px 16px; margin-bottom: 20px; font-size: 0.86rem; line-height: 1.65;">
+                  <strong>合作門檻建議：</strong>長期合作夥伴免收未提供時間軸費（原 +$300），並可約定固定週更或每月結算對帳。
                 </div>
               </div>
               <button type="button" class="partner-cta" onclick="copyPartnerTemplate()">
@@ -1433,7 +1272,7 @@
             <iframe
               id="ytPlayer"
               src="https://www.youtube.com/embed/KMY-6NeuUS8"
-              title="我是DD 剪輯作品集"
+              title="剪輯委託｜我是DD 作品集"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerpolicy="strict-origin-when-cross-origin"
               allowfullscreen>
@@ -1483,8 +1322,9 @@
                 <span class="addon-pill">＋ 加購封面：200 元</span>
               </div>
               <div class="rule-notes">
+                <p>・<strong>週更訂閱包（長期夥伴）</strong>：每月穩定委託 8 支（一週 2 支）或 12 支（一週 3 支）Shorts，可一次提供整場 VOD 由 DD 批次切分，享長期專屬優惠價與免收時間軸費。</p>
                 <p>・<strong>多人聲加收</strong>：若精華中人聲超過兩人，每加一人加收 300 元（上限共四人）。</p>
-                <p>・<strong>素材與需求</strong>：請提供直播時間軸（一定要給）、BGM、貼圖與期望精華長度；未提供時間軸加收 300 元（長期合作夥伴除外）。</p>
+                <p>・<strong>素材與需求</strong>：單次委託請提供直播時間軸（一定要給）、BGM、貼圖與期望精華長度；未提供時間軸加收 300 元（長期合作夥伴除外）。</p>
                 <p>・<strong>修改與交付</strong>：Google 雲端硬碟交付影片檔與封面，檔案保留至交付後 1 星期。免費小修改 2 次，超過後每次 200 元。</p>
               </div>
             </div>
@@ -1500,8 +1340,7 @@
                 <div class="price-row"><span>方案 B（3 min 內）</span><strong>1,400 元</strong></div>
               </div>
               <div class="rule-notes">
-                <p>・<strong>週更訂閱包（長期夥伴）</strong>：每月穩定委託 8 支（一週 2 支）或 12 支（一週 3 支）Shorts，可一次提供整場 VOD 由 DD 批次切分，享長期專屬優惠價與免收時間軸費。</p>
-                <p>・<strong>素材與需求</strong>：單次委託請提供直播時間軸（一定要給）、BGM、貼圖與期望精華長度；未提供時間軸加收 300 元（長期合作夥伴除外）。</p>
+                <p>・<strong>素材與需求</strong>：請提供直播時間軸（一定要給）、BGM、貼圖與期望精華長度；未提供時間軸加收 300 元（長期合作夥伴除外）。</p>
                 <p>・<strong>修改與交付</strong>：Google 雲端硬碟交付影片檔，檔案保留至交付後 1 星期。免費小修改 2 次，超過後每次 200 元。</p>
               </div>
             </div>
@@ -1660,7 +1499,7 @@
   </main>
 
   <footer>
-    <p>我是DD 剪輯委託 ｜ 聯絡時間：週一至週六 8:00~21:00 ｜ Discord：imdd0301</p>
+    <p>剪輯委託 ｜ 聯絡時間：週一至週六 8:00~21:00 ｜ Discord：imdd0301</p>
   </footer>
 
   <div class="toast" id="toast">已複製到剪貼簿</div>
@@ -1694,8 +1533,8 @@
         document.querySelectorAll('#videoTabs .v-tab').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const vid = btn.dataset.vid;
-        document.getElementById('ytPlayer').src = 'https://www.youtube.com/embed/' + vid;
-        document.getElementById('openCurrentVideo').href = 'https://youtu.be/' + vid;
+        document.getElementById('ytPlayer').src = `https://www.youtube.com/embed/${vid}`;
+        document.getElementById('openCurrentVideo').href = `https://youtu.be/${vid}`;
       });
     });
 
@@ -1724,11 +1563,11 @@
     function renderCalc() {
       const list = PLANS[calcState.type];
       const planWrap = document.getElementById('planOptions');
-      planWrap.innerHTML = list.map((p, idx) =>
-        '<button type="button" class="opt-pill ' + (idx === calcState.planIdx ? 'active' : '') + '" data-idx="' + idx + '">' +
-        p.name +
-        '</button>'
-      ).join('');
+      planWrap.innerHTML = list.map((p, idx) => `
+        <button type="button" class="opt-pill ${idx === calcState.planIdx ? 'active' : ''}" data-idx="${idx}">
+          ${p.name}
+        </button>
+      `).join('');
 
       planWrap.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1751,7 +1590,7 @@
 
       document.getElementById('calcTotalDisplay').textContent = '$' + total.toLocaleString('en-US');
       document.getElementById('calcUnitHint').textContent = isLong
-        ? '含' + list[calcState.planIdx].hint + '計算上限'
+        ? `含${list[calcState.planIdx].hint}計算上限`
         : list[calcState.planIdx].hint;
     }
 
@@ -1806,7 +1645,8 @@
         '・預計開始月份：',
         '・Discord ID：imdd0301'
       ];
-      copyText(lines.join('\n'), '已複製長期合作／Shorts 週更包詢問範本與 DC（imdd0301）！');
+      copyText(lines.join('
+'), '已複製長期合作／Shorts 週更包詢問範本與 DC（imdd0301）！');
     }
 
     function copyEstimate() {
@@ -1814,44 +1654,27 @@
       const plan = PLANS[calcState.type][calcState.planIdx];
       const totalText = document.getElementById('calcTotalDisplay').textContent;
       const lines = [
-        '你好 DD！這邊想洽詢剪輯委託，以下為初步試算的專案需求：',
-        '・委託類型：' + (isLong ? '長精華剪輯' : 'Shorts 精華'),
-        '・選擇方案：' + plan.name,
-        '・直播時間軸：' + (calcState.timelineFee > 0 ? '未提供時間軸（+$300）' : '有提供時間軸')
+        '你好 DD！我想詢問剪輯委託：',
+        `・類型：${isLong ? '長精華剪輯' : 'Shorts 精華'}`,
+        `・方案：${plan.name}`,
+        `・時間軸：${calcState.timelineFee > 0 ? '未提供時間軸（+$300）' : '有提供時間軸'}`
       ];
       if (isLong) {
         const voiceLabel = calcState.voiceFee === 0 ? '1～2 人' : calcState.voiceFee === 300 ? '3 人（+$300）' : '4 人（+$600）';
-        lines.push('・人聲人數：' + voiceLabel);
+        lines.push(`・人聲人數：${voiceLabel}`);
         const addons = [];
         if (calcState.addons.has(100)) addons.push('預告 15~30s（+$100）');
         if (calcState.addons.has(200)) addons.push('影片封面（+$200）');
-        lines.push('・加購項目：' + (addons.length ? addons.join('、') : '無'));
+        lines.push(`・加購項目：${addons.length ? addons.join('、') : '無'}`);
       }
-      lines.push('・網站試算預估金額：' + totalText);
+      lines.push(`・試算預估金額：${totalText}`);
       if (!isLong) {
         lines.push('・備註：若需每月 8 支（週更 2 支）或 12 支（週更 3 支）Shorts 週更訂閱包，歡迎洽詢長期合作優惠！');
       }
-      lines.push('再麻煩確認近期排程與可交付時間，謝謝！');
-      copyText(lines.join('\n'), '已複製試算洽詢範本！請貼上私訊 DC（imdd0301）');
+      lines.push('・Discord ID：imdd0301');
+      copyText(lines.join('
+'), '已複製試算明細與 DC（imdd0301）！');
     }
-
-    function detectClientDevice() {
-      const ua = navigator.userAgent || '';
-      const isMobileUA = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-      const isSmallViewport = window.innerWidth <= 768;
-      const isTouch = navigator.maxTouchPoints && navigator.maxTouchPoints > 1 && window.innerWidth <= 900;
-      const isMobile = Boolean(isMobileUA || isSmallViewport || isTouch);
-      document.documentElement.classList.toggle('is-mobile', isMobile);
-      document.documentElement.dataset.device = isMobile ? 'mobile' : 'desktop';
-      const tip = document.getElementById('deviceTip');
-      if (tip && isMobile) {
-        tip.textContent = '已切換手機瀏覽模式（橫向滑動上方選單即可快速跳轉）';
-      }
-      return isMobile ? 'mobile' : 'desktop';
-    }
-
-    detectClientDevice();
-    window.addEventListener('resize', detectClientDevice);
 
     renderCalc();
   </script>
