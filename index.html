@@ -202,6 +202,7 @@
       font-weight: 700;
       color: var(--walnut-dark);
       line-height: 1.35;
+      letter-spacing: 0.22em;
     }
 
     .hero-subtitle {
@@ -210,6 +211,7 @@
       font-weight: 700;
       color: var(--crimson);
       line-height: 1.45;
+      letter-spacing: 0.28em;
     }
 
     .hero-desc {
@@ -480,7 +482,22 @@
       font-size: 0.95rem;
       color: rgba(242, 233, 216, 0.88);
       line-height: 1.8;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
+    }
+
+    .threshold-box {
+      background: rgba(242, 233, 216, 0.1);
+      border: 1px solid rgba(217, 165, 119, 0.38);
+      border-radius: 20px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--cream);
+    }
+
+    .threshold-box strong {
+      color: var(--apricot);
     }
 
     .partner-cta {
@@ -618,6 +635,56 @@
       border-radius: 36px;
       padding: 32px;
       box-shadow: 0 12px 30px rgba(74, 48, 25, 0.06);
+    }
+
+    /* Social Proof Capsule Strip (Version 1 info + Version 3 capsule styling) */
+    .credits-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-radius: 24px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+    }
+
+    .credits-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 13px;
+      border-radius: 9999px;
+      background: var(--crimson);
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .credit-group-label {
+      font-weight: 700;
+      color: var(--walnut);
+      margin-left: 4px;
+    }
+
+    .credit-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 13px;
+      border-radius: 9999px;
+      background: var(--cream-light);
+      border: 1px solid rgba(140, 92, 50, 0.28);
+      color: var(--walnut-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .credit-sep {
+      color: var(--walnut);
+      opacity: 0.6;
+      margin: 0 2px;
     }
 
     .portfolio-top {
@@ -852,7 +919,7 @@
       border-radius: 9999px;
       background: var(--crimson);
       color: var(--cream);
-      margin: 20px auto;
+      margin: 20px auto 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -876,6 +943,68 @@
     .calc-total-circle small {
       font-size: 0.75rem;
       opacity: 0.85;
+    }
+
+    .copy-styles-label {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--walnut);
+      margin-bottom: 10px;
+    }
+
+    .copy-styles-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-copy-style {
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-copy-style:hover {
+      transform: translateY(-1px);
+    }
+
+    .style-formal {
+      background: var(--crimson);
+      color: var(--cream);
+      border: none;
+      box-shadow: 0 4px 12px rgba(166, 3, 33, 0.2);
+    }
+
+    .style-formal:hover {
+      background: var(--crimson-dark);
+    }
+
+    .style-friendly {
+      background: var(--apricot);
+      color: var(--walnut-dark);
+      border: none;
+    }
+
+    .style-friendly:hover {
+      background: #e3b488;
+    }
+
+    .style-partner {
+      background: var(--cream);
+      color: var(--walnut-dark);
+      border: 1.5px solid var(--walnut);
+    }
+
+    .style-partner:hover {
+      background: rgba(140, 92, 50, 0.12);
     }
 
     /* Section 4: Workflow Steps */
@@ -910,8 +1039,23 @@
       margin-bottom: 14px;
     }
 
-    .step-card:nth-child(even) .step-circle {
+    .step-card:nth-child(4n+2) .step-circle,
+    .step-card:nth-child(4n+3) .step-circle {
+      background: var(--walnut-dark);
+    }
+
+    .step-card:nth-child(4) .step-circle {
       background: var(--coral);
+    }
+
+    .step-card:nth-child(8) {
+      background: rgba(217, 165, 119, 0.42);
+      border-color: rgba(140, 92, 50, 0.35);
+    }
+
+    .step-card:nth-child(8) .step-circle {
+      background: var(--apricot);
+      color: var(--walnut-dark);
     }
 
     .step-card h4 {
@@ -1164,6 +1308,9 @@
                 <p>
                   若您有穩定產出精華或 Shorts 的需求，歡迎成為 DD 的長期合作夥伴，享有更彈性的結算與專屬製作優惠。詳細合作事項請至 Discord 私訊詢問。
                 </p>
+                <div class="threshold-box">
+                  <strong>合作門檻建議：</strong>每月穩定委託 <strong>4 支 Shorts</strong> 或 <strong>1 支長精華</strong> 以上，即可享長期月結與免收時間軸費優惠（若有特殊企劃或跨月排程需求，也歡迎直接私訊討論客製方案）。
+                </div>
               </div>
               <button type="button" class="partner-cta" onclick="copyText('imdd0301', '已複製 Discord ID：imdd0301，歡迎私訊洽談長期合作！')">
                 私訊 DC（imdd0301）洽談長期合作
@@ -1222,6 +1369,22 @@
         </div>
 
         <div class="portfolio-box">
+          <!-- Social Proof Capsule Bar -->
+          <div class="credits-strip" aria-label="合作實績名單">
+            <span class="credits-badge">● 合作實績</span>
+            <span class="credit-group-label">VTuber 團體：</span>
+            <span class="credit-pill">子午計畫</span>
+            <span class="credit-pill">花遊工作室</span>
+            <span class="credit-pill">LMLive_TW</span>
+            <span class="credit-pill">等團體</span>
+            <span class="credit-sep">・</span>
+            <span class="credit-group-label">個人勢創作者：</span>
+            <span class="credit-pill">Aoi Hinamori</span>
+            <span class="credit-pill">貓祭</span>
+            <span class="credit-pill">心桃魅夢</span>
+            <span class="credit-pill">等多位創作者</span>
+          </div>
+
           <div class="portfolio-top">
             <div class="video-tabs" id="videoTabs">
               <button type="button" class="v-tab active" data-vid="KMY-6NeuUS8">作品 01</button>
@@ -1359,9 +1522,18 @@
               <small id="calcUnitHint">2,000 元內</small>
             </div>
 
-            <button type="button" class="btn-primary" style="width: 100%;" onclick="copyEstimate()">
-              複製試算內容並私訊 DC
-            </button>
+            <p class="copy-styles-label">選擇語氣一鍵複製，貼至 Discord（imdd0301）私訊：</p>
+            <div class="copy-styles-group">
+              <button type="button" class="btn-copy-style style-formal" onclick="copyEstimate('formal')">
+                📋 複製｜禮貌專業版（適合箱營運／窗口）
+              </button>
+              <button type="button" class="btn-copy-style style-friendly" onclick="copyEstimate('friendly')">
+                ✨ 複製｜親切活力版（適合個人創作者）
+              </button>
+              <button type="button" class="btn-copy-style style-partner" onclick="copyEstimate('partner')">
+                🤝 複製｜洽談長期月結方案
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1605,27 +1777,61 @@
       });
     });
 
-    function copyEstimate() {
+    function copyEstimate(style) {
       const isLong = calcState.type === 'long';
+      const typeLabel = isLong ? '長精華剪輯' : 'Shorts 精華';
       const plan = PLANS[calcState.type][calcState.planIdx];
+      const timelineLabel = calcState.timelineFee > 0 ? '未提供時間軸（+$300）' : '有提供時間軸';
+      const voiceLabel = calcState.voiceFee === 0 ? '1～2 人' : calcState.voiceFee === 300 ? '3 人（+$300）' : '4 人（+$600）';
+      const addons = [];
+      if (calcState.addons.has(100)) addons.push('預告 15~30s（+$100）');
+      if (calcState.addons.has(200)) addons.push('影片封面（+$200）');
+      const addonLabel = addons.length ? addons.join('、') : '無';
       const totalText = document.getElementById('calcTotalDisplay').textContent;
-      const lines = [
-        '你好 DD！我想詢問剪輯委託：',
-        '・類型：' + (isLong ? '長精華剪輯' : 'Shorts 精華'),
-        '・方案：' + plan.name,
-        '・時間軸：' + (calcState.timelineFee > 0 ? '未提供時間軸（+$300）' : '有提供時間軸')
-      ];
-      if (isLong) {
-        const voiceLabel = calcState.voiceFee === 0 ? '1～2 人' : calcState.voiceFee === 300 ? '3 人（+$300）' : '4 人（+$600）';
-        lines.push('・人聲人數：' + voiceLabel);
-        const addons = [];
-        if (calcState.addons.has(100)) addons.push('預告 15~30s（+$100）');
-        if (calcState.addons.has(200)) addons.push('影片封面（+$200）');
-        lines.push('・加購項目：' + (addons.length ? addons.join('、') : '無'));
+
+      let lines = [];
+      let toastMsg = '';
+
+      if (style === 'formal') {
+        lines = [
+          '你好 DD！這邊想洽詢剪輯委託，以下為初步試算的專案需求：',
+          '・委託類型：' + typeLabel,
+          '・選擇方案：' + plan.name,
+          '・直播時間軸：' + timelineLabel
+        ];
+        if (isLong) {
+          lines.push('・人聲人數：' + voiceLabel);
+          lines.push('・加購項目：' + addonLabel);
+        }
+        lines.push('・網站試算預估金額：' + totalText);
+        lines.push('再麻煩確認近期排程與可交付時間，謝謝！');
+        toastMsg = '已複製【禮貌專業版】詢問訊息（DC：imdd0301）！';
+      } else if (style === 'friendly') {
+        lines = [
+          '嗨嗨 DD！我看完委託網站想來問問看剪輯檔期～✨',
+          '我在試算盤選的規格是：',
+          '🎬 類型：' + typeLabel + '（' + plan.name + '）',
+          '⏱️ 時間軸：' + timelineLabel
+        ];
+        if (isLong) {
+          lines.push('🎙️ 人聲：' + voiceLabel);
+          lines.push('➕ 加購：' + addonLabel);
+        }
+        lines.push('💰 試算金額大約是 ' + totalText + '！');
+        lines.push('想請問目前方便排單嗎？謝謝 DD！');
+        toastMsg = '已複製【親切活力版】詢問訊息（DC：imdd0301）！';
+      } else {
+        lines = [
+          '你好 DD！我目前有穩定更新精華／Shorts 的規劃，想洽詢「長期合作月結方案」：',
+          '・主要需求類型：' + typeLabel + '（參考 ' + plan.name + '）',
+          '・預計每月產量：約 4 支以上（可再討論）',
+          '・時間軸與人聲：' + timelineLabel + (isLong ? '／' + voiceLabel : '')
+        ];
+        lines.push('想進一步了解長期合作的專屬優惠報價與月結結算方式，再麻煩回覆，謝謝！');
+        toastMsg = '已複製【洽談長期月結】詢問訊息（DC：imdd0301）！';
       }
-      lines.push('・試算預估金額：' + totalText);
-      lines.push('・Discord ID：imdd0301');
-      copyText(lines.join('\n'), '已複製試算明細與 DC（imdd0301）！');
+
+      copyText(lines.join('\n'), toastMsg);
     }
 
     renderCalc();
