@@ -1373,6 +1373,7 @@
         <a href="#pricing" class="nav-pill">價目與試算</a>
         <a href="#process" class="nav-pill">委託流程</a>
         <a href="#notices" class="nav-pill">須知與聯絡</a>
+        <button type="button" class="nav-pill" id="soundToggleBtn" aria-pressed="true" title="切換互動音效" style="border: 1.5px solid var(--border); background: var(--cream-light); font-weight: 700;">音效：開</button>
       </nav>
     </div>
   </header>
@@ -1751,7 +1752,106 @@
   <div class="toast" id="toast">已複製到剪貼簿</div>
 
   <script>
+    // Web Audio API subtle UI sound engine (no external audio files needed)
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureContext() {
+        if (!enabled) return null;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!ctx) {
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function playTone({ freqStart, freqEnd, duration = 0.07, type = 'sine', gainPeak = 0.08, delay = 0 }) {
+        const audioCtx = ensureContext();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freqStart, now);
+        if (typeof freqEnd === 'number') {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), now + duration);
+        }
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(gainPeak, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        click() {
+          playTone({ freqStart: 520, freqEnd: 340, duration: 0.055, type: 'triangle', gainPeak: 0.07 });
+        },
+        select() {
+          playTone({ freqStart: 620, freqEnd: 780, duration: 0.06, type: 'sine', gainPeak: 0.065 });
+        },
+        toggle(active) {
+          if (active) {
+            playTone({ freqStart: 540, freqEnd: 820, duration: 0.07, type: 'sine', gainPeak: 0.07 });
+          } else {
+            playTone({ freqStart: 440, freqEnd: 260, duration: 0.07, type: 'sine', gainPeak: 0.06 });
+          }
+        },
+        success() {
+          playTone({ freqStart: 587.33, freqEnd: 587.33, duration: 0.07, type: 'triangle', gainPeak: 0.07, delay: 0 });
+          playTone({ freqStart: 880, freqEnd: 880, duration: 0.11, type: 'triangle', gainPeak: 0.075, delay: 0.065 });
+        },
+        isEnabled() {
+          return enabled;
+        },
+        setEnabled(val) {
+          enabled = Boolean(val);
+        }
+      };
+    })();
+
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    if (soundToggleBtn) {
+      soundToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const next = !SoundFX.isEnabled();
+        SoundFX.setEnabled(next);
+        soundToggleBtn.setAttribute('aria-pressed', String(next));
+        soundToggleBtn.textContent = next ? '音效：開' : '音效：關';
+        if (next) {
+          SoundFX.toggle(true);
+          showToast('已開啟互動按鈕音效');
+        } else {
+          showToast('已靜音互動按鈕音效');
+        }
+      });
+    }
+
+    // Attach click / selection sounds across interactive buttons & pills
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('button, .v-tab, .opt-pill, .contact-pill, .btn-primary, .btn-secondary, .partner-cta');
+      if (!target || target.id === 'soundToggleBtn') return;
+      if (target.classList.contains('opt-pill') || target.classList.contains('v-tab') || target.closest('.calc-switch')) {
+        SoundFX.select();
+      } else {
+        SoundFX.click();
+      }
+    });
+
     function showToast(msg) {
+      SoundFX.success();
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
