@@ -927,8 +927,33 @@
       margin-bottom: 14px;
     }
 
-    .step-card:nth-child(even) .step-circle {
+    .step-card:nth-child(1) .step-circle,
+    .step-card:nth-child(5) .step-circle {
+      background: var(--crimson);
+      color: var(--cream);
+    }
+
+    .step-card:nth-child(2) .step-circle,
+    .step-card:nth-child(3) .step-circle,
+    .step-card:nth-child(6) .step-circle,
+    .step-card:nth-child(7) .step-circle {
+      background: var(--walnut-dark);
+      color: var(--cream);
+    }
+
+    .step-card:nth-child(4) .step-circle {
       background: var(--coral);
+      color: #fff;
+    }
+
+    .step-card:nth-child(8) {
+      background: rgba(217, 165, 119, 0.38);
+      border-color: rgba(217, 165, 119, 0.75);
+    }
+
+    .step-card:nth-child(8) .step-circle {
+      background: var(--apricot);
+      color: var(--walnut-dark);
     }
 
     .step-card h4 {
