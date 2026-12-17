@@ -1090,8 +1090,26 @@
       }
     }
 
+    .mobile-only-br,
+    .mobile-only {
+      display: none;
+    }
+
+    .desktop-only {
+      display: inline;
+    }
+
     /* Mobile Adaptation */
     @media (max-width: 680px) {
+      .mobile-only-br,
+      .mobile-only {
+        display: inline;
+      }
+
+      .desktop-only {
+        display: none;
+      }
+
       .container {
         padding: 0 16px;
       }
@@ -1503,7 +1521,8 @@
                   <h3>長精華附贈預告片</h3>
                   <p>
                     委託長精華專案免費附贈精華預告片<br />
-                    （單次委託原加購價 $100），社群宣傳更完整。
+                    （單次委託原加購價 $100），<br />
+                    社群宣傳更完整。
                   </p>
                 </div>
                 <span class="bento-tag">免費附贈 15~30s 預告</span>
@@ -1534,7 +1553,7 @@
         <div class="section-header">
           <div class="section-badge">● PORTFOLIO</div>
           <h2 class="section-title">精選剪輯作品</h2>
-          <p class="section-sub">點選下方按鈕切換觀看精華作品，或前往完整 YouTube 播放清單</p>
+          <p class="section-sub">點選下方按鈕切換觀看精華作品，<br class="mobile-only-br" />或前往完整 YouTube 播放清單</p>
         </div>
 
         <div class="portfolio-box">
@@ -1587,7 +1606,7 @@
         <div class="section-header">
           <div class="section-badge">● PRICING & CALCULATOR</div>
           <h2 class="section-title">委託價目與預算試算</h2>
-          <p class="section-sub">選擇方案與需求，右側圓形試算盤即時計算預估費用</p>
+          <p class="section-sub">選擇方案與需求，<span class="desktop-only">右側圓形試算盤即時計算預估費用</span><span class="mobile-only"><br />下方試算盤即時計算預估費用</span></p>
         </div>
 
         <div class="pricing-layout">
@@ -1764,7 +1783,10 @@
           <div class="step-card">
             <div class="step-circle">7</div>
             <h4>完整版交付修改</h4>
-            <p>透過 Google 雲端硬碟交付完整版，確認是否需使用免費 2 次小修改。</p>
+            <p>
+              透過 Google 雲端硬碟交付完整版，<br />
+              確認是否需使用免費 2 次小修改。
+            </p>
           </div>
           <div class="step-card">
             <div class="step-circle">8</div>
@@ -1819,7 +1841,7 @@
         <div class="contact-bar">
           <div>
             <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 4px;">準備好開始製作精華了嗎？</h3>
-            <p style="font-size: 0.9rem; color: var(--walnut);">點擊下方按鈕一鍵複製聯絡資訊，隨時歡迎私訊洽詢！</p>
+            <p style="font-size: 0.9rem; color: var(--walnut);">點擊下方按鈕一鍵複製聯絡資訊，<br class="mobile-only-br" />隨時歡迎私訊洽詢！</p>
           </div>
           <div class="contact-items">
             <button type="button" class="contact-pill" onclick="copyText('imdd0301', '已複製 Discord ID：imdd0301')">
