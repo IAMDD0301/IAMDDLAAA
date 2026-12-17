@@ -224,7 +224,7 @@
       font-size: 1rem;
       color: var(--walnut);
       line-height: 1.85;
-      max-width: 540px;
+      max-width: 580px;
     }
 
     .hero-actions {
@@ -485,9 +485,9 @@
     }
 
     .partner-intro p {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: rgba(242, 233, 216, 0.88);
-      line-height: 1.8;
+      line-height: 1.85;
       margin-bottom: 24px;
     }
 
@@ -586,9 +586,9 @@
     }
 
     .bento-item p {
-      font-size: 0.88rem;
-      line-height: 1.65;
-      opacity: 0.92;
+      font-size: 0.84rem;
+      line-height: 1.72;
+      opacity: 0.94;
     }
 
     .bento-tag {
@@ -775,7 +775,11 @@
       border-top: 1px dashed var(--border);
       font-size: 0.86rem;
       color: var(--walnut);
-      line-height: 1.75;
+      line-height: 1.8;
+    }
+
+    .rule-notes p + p {
+      margin-top: 8px;
     }
 
     /* Circular Calculator Card */
@@ -871,20 +875,15 @@
     }
 
     .calc-total-circle span {
-      font-size: 0.8rem;
-      opacity: 0.9;
+      font-size: 0.84rem;
+      opacity: 0.92;
     }
 
     .calc-total-circle strong {
-      font-size: 1.75rem;
+      font-size: 1.85rem;
       line-height: 1.25;
-      margin: 4px 0;
+      margin-top: 4px;
       font-variant-numeric: tabular-nums;
-    }
-
-    .calc-total-circle small {
-      font-size: 0.75rem;
-      opacity: 0.85;
     }
 
     /* Section 4: Workflow Steps */
@@ -898,7 +897,7 @@
       background: var(--cream-light);
       border: 1px solid var(--border);
       border-radius: 28px;
-      padding: 24px 18px;
+      padding: 24px 16px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -955,9 +954,9 @@
     }
 
     .step-card p {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--walnut);
-      line-height: 1.55;
+      line-height: 1.65;
     }
 
     /* Section 5: Notices & Contact */
@@ -972,7 +971,7 @@
       background: var(--cream-light);
       border: 1px solid var(--border);
       border-radius: 28px;
-      padding: 24px;
+      padding: 24px 22px;
     }
 
     .notice-dot {
@@ -992,7 +991,7 @@
     .notice-card p {
       font-size: 0.9rem;
       color: var(--walnut);
-      line-height: 1.7;
+      line-height: 1.8;
     }
 
     .contact-bar {
@@ -1163,7 +1162,8 @@
       }
 
       .hero-desc {
-        font-size: 0.94rem;
+        font-size: 0.9rem;
+        line-height: 1.8;
         margin-top: 14px;
       }
 
@@ -1205,17 +1205,25 @@
       .calc-card,
       .notice-card,
       .contact-bar {
-        padding: 20px;
+        padding: 20px 18px;
         border-radius: 24px;
       }
 
       .partner-intro {
-        padding: 20px;
+        padding: 20px 18px;
         border-radius: 20px;
       }
 
       .partner-intro h2 {
         font-size: 1.4rem;
+      }
+
+      .partner-intro p {
+        font-size: 0.88rem;
+      }
+
+      .bento-item p {
+        font-size: 0.82rem;
       }
 
       .partner-cta {
@@ -1228,6 +1236,18 @@
       .steps-grid {
         grid-template-columns: 1fr;
         gap: 12px;
+      }
+
+      .step-card p {
+        font-size: 0.84rem;
+      }
+
+      .notice-card p {
+        font-size: 0.88rem;
+      }
+
+      .rule-notes {
+        font-size: 0.82rem;
       }
 
       .portfolio-top {
@@ -1274,7 +1294,7 @@
       }
 
       .calc-total-circle strong {
-        font-size: 1.5rem;
+        font-size: 1.55rem;
       }
 
       .contact-items {
@@ -1391,14 +1411,18 @@
           <h2 class="hero-title">剪輯委託</h2>
           <p class="hero-subtitle">把直播高光，濃縮成精彩</p>
           <p class="hero-desc">
-            至今已累積剪輯超過 380 支影片，長期與眾多 VTuber 團體及 VTuber 穩定合作，具備豐富的實戰經驗與高配合度，能精準抓取直播高光並獨立尋找亮點，為您提供可靠且品質穩定的影音產出!
+            至今已累積剪輯超過 380 支影片，<br />
+            長期與眾多 VTuber 團體及 個人勢穩定合作，<br />
+            具備豐富的實戰經驗與高配合度，<br />
+            為您提供可靠且品質穩定的影音產出!
           </p>
           <div class="hero-actions">
-            <button type="button" class="btn-primary" onclick="copyText('imdd0301', '已複製 Discord ID：imdd0301')">
+            <button type="button" class="btn-primary" id="consultEggBtn" onclick="handleConsultClick()">
               委託洽詢
             </button>
             <a href="#portfolio" class="btn-secondary">查看作品集</a>
           </div>
+          <p id="consultEggMsg" style="margin-top: 10px; font-size: 0.9rem; font-weight: 700; color: var(--crimson); min-height: 1.5em;"></p>
           <div class="hero-badges">
             <span class="info-pill"><span class="info-pill-dot"></span>聯絡時間：週一至週六 8:00~21:00</span>
             <span class="info-pill"><span class="info-pill-dot"></span>一次付款・先付款後作業</span>
@@ -1436,7 +1460,10 @@
                 <div class="partner-pill">● LONG-TERM PARTNERSHIP</div>
                 <h2>尋找長期合作夥伴中！</h2>
                 <p>
-                  若您有穩定產出精華或 Shorts 的需求，歡迎成為 DD 的長期合作夥伴，享有更彈性的結算與專屬製作優惠。詳細合作事項請至 Discord 私訊詢問。
+                  若您有穩定產出精華或 Shorts 的需求，<br />
+                  歡迎成為 DD 的長期合作夥伴，<br />
+                  享有更彈性的結算與專屬製作優惠。<br />
+                  詳細合作事項請至 Discord 私訊詢問。
                 </p>
               </div>
               <button type="button" class="partner-cta" onclick="copyPartnerTemplate()">
@@ -1449,7 +1476,10 @@
                 <div>
                   <span class="bento-circle-num">01</span>
                   <h3>Shorts 與長精華價格更優惠</h3>
-                  <p>適合固定更新的創作者，Shorts 跟長精華價格都有優惠。</p>
+                  <p>
+                    適合固定更新的創作者，<br />
+                    Shorts 跟長精華價格都有優惠。
+                  </p>
                 </div>
                 <span class="bento-tag">長期夥伴專屬優惠</span>
               </div>
@@ -1458,7 +1488,11 @@
                 <div>
                   <span class="bento-circle-num">02</span>
                   <h3>委託費用可月結</h3>
-                  <p>不用每次單支逐筆匯款，可約定每月固定結算日統一對帳付款，財務管理更輕鬆!</p>
+                  <p>
+                    不用每次單支逐筆匯款，<br />
+                    可約定每月固定付款，<br />
+                    財務管理更輕鬆!
+                  </p>
                 </div>
                 <span class="bento-tag">彈性對帳結算</span>
               </div>
@@ -1467,7 +1501,10 @@
                 <div>
                   <span class="bento-circle-num">03</span>
                   <h3>長精華附贈預告片</h3>
-                  <p>委託長精華專案直接免費附贈 15~30 秒精華預告片（單次委託原加購價 $100），社群宣傳更完整。</p>
+                  <p>
+                    委託長精華專案免費附贈精華預告片<br />
+                    （單次委託原加購價 $100），社群宣傳更完整。
+                  </p>
                 </div>
                 <span class="bento-tag">免費附贈 15~30s 預告</span>
               </div>
@@ -1476,7 +1513,12 @@
                 <div>
                   <span class="bento-circle-num">04</span>
                   <h3>Shorts 週更訂閱包</h3>
-                  <p>每月固定委託 8 支（一週 2 支）或 12 支（一週 3 支）Shorts，可一次提供整場 VOD 由 DD 批次切分，穩定維持頻道更新熱度！</p>
+                  <p>
+                    每月固定委託 8 支（一週 2 支）<br />
+                    或 12 支（一週 3 支），<br />
+                    可提供整場 VOD 由 DD 批次切分，<br />
+                    穩定維持頻道更新熱度！
+                  </p>
                 </div>
                 <span class="bento-tag">每週穩定上片</span>
               </div>
@@ -1567,10 +1609,26 @@
                 <span class="addon-pill">＋ 加購封面：200 元</span>
               </div>
               <div class="rule-notes">
-                <p>・<strong>週更訂閱包（長期夥伴）</strong>：每月穩定委託 8 支（一週 2 支）或 12 支（一週 3 支）Shorts，可一次提供整場 VOD 由 DD 批次切分，享長期專屬優惠價與免收時間軸費。</p>
-                <p>・<strong>多人聲加收</strong>：若精華中人聲超過兩人，每加一人加收 300 元（上限共四人）。</p>
-                <p>・<strong>素材與需求</strong>：單次委託請提供直播時間軸（一定要給）、BGM、貼圖與期望精華長度；未提供時間軸加收 300 元（長期合作夥伴除外）。</p>
-                <p>・<strong>修改與交付</strong>：Google 雲端硬碟交付影片檔與封面，檔案保留至交付後 1 星期。免費小修改 2 次，超過後每次 200 元。</p>
+                <p>
+                  ・<strong>週更訂閱包（長期夥伴）</strong>：<br />
+                  每月穩定委託 8 支（一週 2 支）或 12 支（一週 3 支），<br />
+                  享長期專屬優惠價與免收時間軸費。
+                </p>
+                <p>
+                  ・<strong>多人聲加收</strong>：<br />
+                  若精華中人聲超過兩人，每加一人加收 300 元。
+                </p>
+                <p>
+                  ・<strong>素材與需求</strong>：<br />
+                  單次委託請提供直播時間軸、貼圖與期望精華長度<br />
+                  ；未提供時間軸加收 300 元（長期合作夥伴除外）。
+                </p>
+                <p>
+                  ・<strong>修改與交付</strong>：<br />
+                  Google 雲端硬碟交付影片檔與封面，<br />
+                  檔案保留至交付後 1 星期。<br />
+                  免費小修改 2 次，超過後每次 200 元。
+                </p>
               </div>
             </div>
 
@@ -1585,8 +1643,17 @@
                 <div class="price-row"><span>方案 B（3 min 內）</span><strong>1,400 元</strong></div>
               </div>
               <div class="rule-notes">
-                <p>・<strong>素材與需求</strong>：請提供直播時間軸（一定要給）、BGM、貼圖與期望精華長度；未提供時間軸加收 300 元（長期合作夥伴除外）。</p>
-                <p>・<strong>修改與交付</strong>：Google 雲端硬碟交付影片檔，檔案保留至交付後 1 星期。免費小修改 2 次，超過後每次 200 元。</p>
+                <p>
+                  ・<strong>素材與需求</strong>：<br />
+                  請提供直播時間軸（一定要給）、BGM、貼圖與期望長度<br />
+                  ；未提供時間軸加收 300 元（長期合作夥伴除外）。
+                </p>
+                <p>
+                  ・<strong>修改與交付</strong>：<br />
+                  Google 雲端硬碟交付影片檔，<br />
+                  檔案保留至交付後 1 星期。<br />
+                  免費小修改 2 次，超過後每次 200 元。
+                </p>
               </div>
             </div>
           </div>
@@ -1632,7 +1699,6 @@
             <div class="calc-total-circle">
               <span>預估委託金額</span>
               <strong id="calcTotalDisplay">$2,000</strong>
-              <small id="calcUnitHint">2,000 元內</small>
             </div>
 
             <button type="button" class="btn-primary" style="width: 100%;" onclick="copyEstimate()">
@@ -1661,27 +1727,39 @@
           <div class="step-card">
             <div class="step-circle">2</div>
             <h4>提供直播素材</h4>
-            <p>傳送直播連結或影片檔，並附上時間軸、BGM 與貼圖。</p>
+            <p>
+              傳送直播連結或影片檔，<br />
+              並附上時間軸、BGM 與貼圖。
+            </p>
           </div>
           <div class="step-card">
             <div class="step-circle">3</div>
             <h4>確認精華長度</h4>
-            <p>與 DD 討論並確認想要的長精華或 Shorts 時長方案。</p>
+            <p>與 DD 討論想要的長精華或 Shorts 時長方案。</p>
           </div>
           <div class="step-card">
             <div class="step-circle">4</div>
             <h4>簽署委託合約</h4>
-            <p>正式簽署委託合約，明確保障創作者與剪輯師雙方權益。</p>
+            <p>
+              正式簽署委託合約，<br />
+              明確保障創作者與剪輯師雙方權益。
+            </p>
           </div>
           <div class="step-card">
             <div class="step-circle">5</div>
             <h4>完成銀行匯款</h4>
-            <p>採用一次付款、先付款後作業，匯款至指定銀行帳號。</p>
+            <p>
+              採用一次付款、先付款後作業，<br />
+              匯款至指定銀行帳號。
+            </p>
           </div>
           <div class="step-card">
             <div class="step-circle">6</div>
             <h4>粗剪版確認</h4>
-            <p>製作完成粗剪版本後提供預覽，確認節奏與重點方向。</p>
+            <p>
+              製作完成粗剪版本後提供預覽，<br />
+              確認節奏與重點方向。
+            </p>
           </div>
           <div class="step-card">
             <div class="step-circle">7</div>
@@ -1691,7 +1769,10 @@
           <div class="step-card">
             <div class="step-circle">8</div>
             <h4>結案完成</h4>
-            <p>謝謝光臨！雲端檔案保留 1 星期，歡迎下次再來委託～</p>
+            <p>
+              謝謝光臨！雲端檔案保留 1 星期，<br />
+              歡迎下次再來委託～
+            </p>
           </div>
         </div>
       </div>
@@ -1709,17 +1790,29 @@
           <div class="notice-card">
             <div class="notice-dot"></div>
             <h4>委託前須知</h4>
-            <p>聯絡時間為 <strong>週一至週六 8:00~21:00</strong>。所有單次委託皆採用銀行轉帳、一次付款且<strong>先付款後作業</strong>。</p>
+            <p>
+              聯絡時間為<strong>週一至週六 8:00~21:00</strong>。<br />
+              所有單次委託皆採用銀行轉帳、<br />
+              一次付款且<strong>先付款後作業</strong>。
+            </p>
           </div>
           <div class="notice-card">
             <div class="notice-dot" style="background: var(--coral);"></div>
             <h4>作品標註須知</h4>
-            <p>完成品公開發布後，請在影片說明欄中標註剪輯師<strong>「我是DD」</strong>，或是附上頻道網址。</p>
+            <p>
+              完成品公開發布後，<br />
+              請在影片說明欄中標註剪輯師<strong>「我是DD」</strong>，<br />
+              或是附上頻道網址。
+            </p>
           </div>
           <div class="notice-card">
             <div class="notice-dot" style="background: var(--walnut);"></div>
             <h4>退款須知</h4>
-            <p>若在剪輯過程中解除契約，僅退還此委託價格的 <strong>50%</strong>（其餘 50% 為已投入之工本費），委託前請謹慎思考哦！</p>
+            <p>
+              若在剪輯過程中解除契約，<br />
+              僅退還此委託價格的 <strong>50%</strong>，<br />
+              委託前請謹慎思考哦！
+            </p>
           </div>
         </div>
 
@@ -1885,14 +1978,14 @@
     // Calculator logic
     const PLANS = {
       long: [
-        { name: '方案 A（5min內）', price: 2000, hint: '2,000 元內' },
-        { name: '方案 B（10min內）', price: 3900, hint: '3,900 元內' },
-        { name: '方案 C（15min內）', price: 5800, hint: '5,800 元內' },
-        { name: '方案 D（20min內）', price: 7700, hint: '7,700 元內' }
+        { name: '方案 A（5min內）', price: 2000 },
+        { name: '方案 B（10min內）', price: 3900 },
+        { name: '方案 C（15min內）', price: 5800 },
+        { name: '方案 D（20min內）', price: 7700 }
       ],
       shorts: [
-        { name: '方案 A（1min30s內）', price: 700, hint: '固定 700 元' },
-        { name: '方案 B（3min內）', price: 1400, hint: '固定 1,400 元' }
+        { name: '方案 A（1min30s內）', price: 700 },
+        { name: '方案 B（3min內）', price: 1400 }
       ]
     };
 
@@ -1975,9 +2068,6 @@
       const total = base + calcState.timelineFee + voice + addonSum;
 
       animateCalcTotal(total);
-      document.getElementById('calcUnitHint').textContent = isLong
-        ? '含' + list[calcState.planIdx].hint + '計算上限'
-        : list[calcState.planIdx].hint;
     }
 
     document.querySelectorAll('#calcTypeSwitch button').forEach(btn => {
@@ -2044,16 +2134,38 @@
         const voiceLabel = calcState.voiceFee === 0 ? '1～2 人' : calcState.voiceFee === 300 ? '3 人（+$300）' : '4 人（+$600）';
         lines.push('・人聲人數：' + voiceLabel);
         const addons = [];
-        if (calcState.addons.has(100)) addons.push('預告 15~30s（+$100）');
-        if (calcState.addons.has(200)) addons.push('影片封面（+$200）');
+        if (calcState.addons.has(100)) addons.push('預告 15~30s（+100）');
+        if (calcState.addons.has(200)) addons.push('影片封面（+200）');
         lines.push('・加購項目：' + (addons.length ? addons.join('、') : '無'));
       }
       lines.push('・試算預估金額：' + totalText);
-      if (!isLong) {
-        lines.push('・備註：若需每月 8 支（週更 2 支）或 12 支（週更 3 支）Shorts 週更訂閱包，歡迎洽詢長期合作優惠！');
+      copyText(lines.join('\n'), '已複製試算明細！');
+    }
+
+    // 「委託洽詢」連續點擊彩蛋
+    let consultClickCount = 0;
+    let consultResetTimer = null;
+
+    function handleConsultClick() {
+      copyText('imdd0301', '已複製 Discord ID：imdd0301');
+
+      consultClickCount += 1;
+      clearTimeout(consultResetTimer);
+
+      const eggMsgEl = document.getElementById('consultEggMsg');
+      if (eggMsgEl) {
+        if (consultClickCount === 5) {
+          eggMsgEl.textContent = '是不是想委託了呢?';
+        } else if (consultClickCount === 7) {
+          eggMsgEl.textContent = '別猶豫了啦～';
+        } else if (consultClickCount === 9) {
+          eggMsgEl.textContent = '老實說你是不是再找彩蛋!';
+        }
       }
-      lines.push('・Discord ID：imdd0301');
-      copyText(lines.join('\n'), '已複製試算明細與 DC（imdd0301）！');
+
+      consultResetTimer = setTimeout(() => {
+        consultClickCount = 0;
+      }, 3000);
     }
 
     renderCalc();
